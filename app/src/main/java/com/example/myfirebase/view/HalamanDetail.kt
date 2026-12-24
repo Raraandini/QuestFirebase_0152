@@ -8,10 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -39,7 +43,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSiswaScreen(
-    navigateToEditItem: (Int) -> Unit,
+    navigateToEditItem: (Long) -> Unit,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(
@@ -53,6 +57,30 @@ fun DetailSiswaScreen(
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
+        },
+        floatingActionButton = {
+            val uiState = viewModel.statusUIDetail
+
+            if (uiState is StatusUIDetail.Success) {
+                uiState.satusiswa?.let { siswa ->
+                    FloatingActionButton(
+                        onClick = {
+                            navigateToEditItem(siswa.id)
+                        },
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.padding(
+                            dimensionResource(id = R.dimen.padding_large)
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = stringResource(
+                                R.string.update
+                            )
+                        )
+                    }
+                }
+            }
         },
         modifier = modifier
     ) { innerPadding ->
