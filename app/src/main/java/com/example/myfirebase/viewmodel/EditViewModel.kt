@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.myfirebase.modeldata.UIStateSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
+import com.example.myfirebase.view.route.DestinasiEdit
 
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
@@ -15,5 +16,9 @@ class EditViewModel(
 
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
+
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiEdit.itemIdArg)?.toLongOrNull()
+            ?: error("ID siswa tidak ditemukan atau tidak valid")
 
 }
