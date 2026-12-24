@@ -5,9 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.myfirebase.modeldata.UIStateSiswa
+import com.example.myfirebase.modeldata.toUiStateSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import com.example.myfirebase.view.route.DestinasiEdit
+import kotlinx.coroutines.launch
 
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
@@ -21,4 +24,12 @@ class EditViewModel(
         savedStateHandle.get<String>(DestinasiEdit.itemIdArg)?.toLongOrNull()
             ?: error("ID siswa tidak ditemukan atau tidak valid")
 
+    init {
+        viewModelScope.launch {
+            val siswa = repositorySiswa.getSatuSiswa(idSiswa)
+                ?: return@launch
+
+            uiStateSiswa = siswa.toUiStateSiswa(true)
+        }
+    }
 }
