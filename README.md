@@ -18,17 +18,24 @@
 
 ### Edit Siswa
 
-<img width="390" height="826" alt="image" src="https://github.com/user-attachments/assets/e76f5b90-ea42-4e30-a53a-dd55133c14dd" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/606b33f5-4e6f-4667-987c-78be0bf9852d" />
 
+### Hasil Edit Siswa
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4c6dd215-bfd7-4b52-a182-18dddcc27b4c" />
 
 ### Hapus Siswa
 
-<img width="380" height="822" alt="image" src="https://github.com/user-attachments/assets/d1625412-a95e-42a8-8db9-d4ac25289a39" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9aded681-ac0f-4762-8b69-5034baae9400" />
 
-### Hasil terbaru
+### Hasil Hapus Siswa
 
-<img width="382" height="832" alt="image" src="https://github.com/user-attachments/assets/84168d98-5238-43ad-a53f-482430057e43" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c9811c10-e883-4836-b665-1e1c7af89b84" />
 
 ### Cloud Firebase Siswa
 
 ![data siswa cloud firebase.jpeg](screenshots/data%20siswa%20cloud%20firebase.jpeg)
+
+### Cloud Firebase Siswa terbaru
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f136e90-ede1-4124-bbcd-b8938d2f1c40" />
+
