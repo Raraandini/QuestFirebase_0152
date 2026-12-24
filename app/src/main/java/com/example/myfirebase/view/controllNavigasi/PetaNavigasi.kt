@@ -54,7 +54,7 @@ fun HostNavigasi(
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.kembaliKeHome()
                 }
             )
         }
@@ -74,7 +74,7 @@ fun HostNavigasi(
                     )
                 },
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.kembaliKeHome()
                 }
             )
         }
@@ -89,12 +89,21 @@ fun HostNavigasi(
         ) {
             EditSiswaScreen(
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.kembaliKeHome()
                 },
                 onNavigateUp = {
                     navController.navigateUp()
                 }
             )
         }
+    }
+}
+
+private fun NavHostController.kembaliKeHome() {
+    navigate(DestinasiHome.route) {
+        popUpTo(DestinasiHome.route) {
+            inclusive = true
+        }
+        launchSingleTop = true
     }
 }
